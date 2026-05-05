@@ -29,7 +29,7 @@ If you're anything like me this all feels... gross -- especially if you're accus
 **All we really want in these cases is to define a relationship between a node's property and somewhere to source a named value from.** We don't even really care where we're sourcing the data from: whether it's the real deal, a copy, or a wrapper referencing another data source -- it's _just_ the source of named data.
 
 ## The Data Binding
-The Data Framework provides an all-in-one solution to your data copying needs: the ![Data Binding](assets/icons/data_binding.png) DataBinding node. It represents a single relationship between a node property of your choosing and somewhere to source the value that gets assigned to it.
+The Data Framework provides an all-in-one solution to your data copying needs: the ![Data Binding](assets/icons/data_binding.png) **DataBinding** node. It represents a single relationship between a node property of your choosing and somewhere to source the value that gets assigned to it.
 ![Data Binding in the Inspector](assets/tutorials/data_binding_inspector.png)
 
 At the very top of the inspector you can set the source of your data. The Data Context is a reference to a node that will represent the data container that you want to access. Under that is a Query, with which you can choose what data to retrieve from the context. Usually you'll be trying to retrieve context variables, which are denoted by surrounding them with curly brackets `{}`, and the name is defined by you in the data context.
@@ -40,11 +40,11 @@ Alternatively, you can choose to emit a signal using the computed value: either 
 There's a lot more options for the DataBinding node than that, but these are just the basics to get you started.
 
 ### FormattedLabel
-GDF-Godot also provides a ![Formatted Label](assets/icons/formatted_label.png) FormattedLabel node that extends RichTextLabel with a lot of built-in quality of life features, including integration with the Data Framework. The text field supports inline data queries with `{}`, so you can insert strings or variables from data contexts directly into text. It's effectively a RichTextLabel bundled with a DataBinding.
+GDF-Godot also provides a ![Formatted Label](assets/icons/formatted_label.png) **FormattedLabel** node that extends RichTextLabel with a lot of built-in quality of life features, including integration with the Data Framework. The text field supports inline data queries with `{}`, so you can insert strings or variables from data contexts directly into text. It's effectively a RichTextLabel bundled with a DataBinding.
 
 ## The Data Context
 
-![Data Context](assets/icons/data_context.png) Data Contexts are the data structures that power the Data Framework. In practice, data contexts are any C# type that implements the `IDataContext` interface. The interface has several members, all optional:
+![Data Context](assets/icons/data_context.png) **Data Contexts** are the data structures that power the Data Framework. In practice, data contexts are any C# type that implements the `IDataContext` interface. They can be nodes or resources, or even non-Godot classes and structs. The interface has several members, all optional:
 
 ### Getters
 * `GetContextVariable` method: Used to expose variables, which are values of type Variant (so any Godot-compatible value is valid).
@@ -150,6 +150,36 @@ Data Contexts can define a method to compare equality with another data context:
 This is used in some more advanced systems of the Data Framework, particularly in Node Factories.
 
 
+## Node Factories
+
+Another role commonly filled by "Builder Scripts" is instantiating packed scenes, one for each element of some list, and adding the created nodes to a container. Especially on big projects, writing similar code for every type of list you ever want to display can be a huge hassle. Fortunately, the Data Framework has another convenient solution for this: Node Factories.
+
+![Node Factory](assets/icons/node_factory.png) **Node Factories** are nodes that can automatically instantiate scenes corresponding to each item in a collection. These collections are user-defined and can contain data contexts for anything you could want.
+
+Similarly to Bindings, Node Factories require a Data Context to grab data from, as well as a query. Though, unlike Bindings, the queries in Node Factories are usually one of two types:
+1. Collection queries grab contexts from collections, which can contain any number of data contexts. This could be, for example, an "items" collection from an inventory context that represents each item in an inventory.
+2. Sub Context queries grab a single context, from a sub context query on the source context. This could be, for example, a "held_item" sub context on a player to show information about the single held item.
+
+Whichever of these two query types you pick, the Node Factory will generate an ordered list of contexts it is then tasked to create nodes for.
+
+The way a ![Node Factory](assets/icons/node_factory.png) **NodeFactory** creates nodes is through ![Node Factory](assets/icons/node_template.png) **NodeTemplate** nodes. Node templates can be placed anywhere in the tree and each contain a reference to a single PackedScene. NodeFactory nodes can then reference NodeTemplate nodes in one of two ways:
+
+1. Node Factories can reference a single "Default Template", which it will use to instantiate scenes for all elements in the collection.
+2. Node Factories also can define a list of "Conditional Templates". A conditional template is comprised of an expression query and a path to a NodeTemplate node. The NodeFactory will execute the query on each collection element, and if the query evaluates to true, will use the corresponding template node. If no conditional templates' queries succeed for a given item, the default template will be used instead.
+
+Once a NodeFactory has created a node (instantiated a scene) for an element, it will do a couple things:
+1. It will "inject" the data context corresponding to that collection element, into the instantiated scene. This will allow the instantiated scene to have access to all the data about that object, and set properties for that object via Bindings (See Injection section).
+2. The node will be added as a sibling of the NodeTemplate it came from.
+
+Node Factories also have several other features to note, including but not limited to:
+1. Automatic updates: When the source data context is updated, the collection will also be re-evaluated and the created nodes will be refreshed.
+2. Node reuse: If the source data context is updated and elements are added/removed from the collection, already-created nodes are reused based on various criteria. These criteria include whether data contexts are equal, so only new elements instantiate scenes.
+3. Automatic sorting: The order of created nodes in their container can automatically replicate the order in the source collection, even if the order changes after creation.
+4. Deferred instantiation: You can set a maximum number of nodes created in a single frame, and an interval at which new nodes are created. This can reduce lag spikes when instantiating very large collections.
+
+## Injection
+
+Injection is the primary mechanism by which data contexts are passed around from one scene to another. Injection requires a node implementing the `IDataContextInjectable` interface, but in most cases you can use the built-in ![InjectableDataContext](assets/icons/data_context_injectable.png) **InjectableDataContext** node.
 
 
 
