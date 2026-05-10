@@ -162,7 +162,7 @@ This means, in short, that every single thing that's **not** the scene's root no
 Obviously if you keep the scenes simple and without any large textures as part of the child nodes, the extra cost is negligible. But such a limitation is far from ideal.
 
 ## The Solution: Scene Summaries
-GDF-Godot provides a system called Scene Summaries. Scene Summaries are an automated way to save certain scene data in an external resource, in a way that makes it possible to reconstruct only the most important parts, without needing to load the entire original scene and its dependencies.
+GDF-Godot provides a system called Scene Summaries. Scene Summaries are an automated way to save certain scene data in an external resource, in a way that makes it possible to reconstruct only the most important parts, without needing to load the entire original scene and its dependencies. This is done seamlessly, in a way that's almost invisible to someone editing a scene in the editor.
 
 The main class of interest here is the `SummarizableScene` abstract class. This class extends Node, and when used as the root of a scene, will save a `SceneSummary` resource alongside the scene file. The file path of the summary is the same as the scene, but with `.summary.tres` appended at the end (the `.tscn` extension remains before the appended section).
 
