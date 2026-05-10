@@ -6,24 +6,24 @@ GDF-Godot provides utilities to more efficiently use and organize resources in y
 ## Recommended project structure
 Before introducing the resource-related systems in this framework, you should be familiar with the project structure that the GDF-Godot framework as a whole recommends and is designed for:
 
-* ![](/assets/icons/godot/folder.svg) `res://`
-  * ![](/assets/icons/godot/folder.svg) `addons/` Add-ons directory
-    * ![](/assets/icons/godot/folder.svg) `gdf-godot/` The location of the gdf-godot plugin.
-  * ![](/assets/icons/godot/folder.svg) `resources/` All the resources created in-engine, for use by Godot, **organized by resource type**. i.e. curves, UI themes, audio buses, custom resources. Excluding scenes and godot shaders.
-    * ![](/assets/icons/godot/folderbrowse.svg) `skies/` (example, all your Sky resources)
-    * ![](/assets/icons/godot/folderbrowse.svg) `environments/` (example, all your Environment resources)
-    * ![](/assets/icons/godot/folderbrowse.svg) `materials/` (example, all your Material resources)
-    * ![](/assets/icons/godot/folderbrowse.svg) `items/` (example, all your custom Item resources for your game)
-    * ![](/assets/icons/godot/folderbrowse.svg) `achievements/` (example, all your custom Achievement resources for your game)
-    * ![](/assets/icons/godot/folderbrowse.svg) etc...
+* ![](assets/icons/godot/folder.svg) `res://`
+  * ![](assets/icons/godot/folder.svg) `addons/` Add-ons directory
+    * ![](assets/icons/godot/folder.svg) `gdf-godot/` The location of the gdf-godot plugin.
+  * ![](assets/icons/godot/folder.svg) `resources/` All the resources created in-engine, for use by Godot, **organized by resource type**. i.e. curves, UI themes, audio buses, custom resources. Excluding scenes and godot shaders.
+    * ![](assets/icons/godot/folderbrowse.svg) `skies/` (example, all your Sky resources)
+    * ![](assets/icons/godot/folderbrowse.svg) `environments/` (example, all your Environment resources)
+    * ![](assets/icons/godot/folderbrowse.svg) `materials/` (example, all your Material resources)
+    * ![](assets/icons/godot/folderbrowse.svg) `items/` (example, all your custom Item resources for your game)
+    * ![](assets/icons/godot/folderbrowse.svg) `achievements/` (example, all your custom Achievement resources for your game)
+    * ![](assets/icons/godot/folderbrowse.svg) etc...
   <br>
-  * ![](/assets/icons/godot/folder.svg) `scenes/` All the scene files. This doesn't just include levels, but also any prefabs, ui elements, and vfx scenes. Use subfolders for better organization.
-    * ![](/assets/icons/godot/folder.svg) `levels/` Entire scenes meant for the game to be loaded into.
-    * ![](/assets/icons/godot/folder.svg) `objects/` Prefabs, reusable in other scenes. Not limited to 3D objects - logical objects are also allowed.
-    * ![](/assets/icons/godot/folder.svg) `ui/` Folder dedicated to UI elements and dialogs.
-    * ![](/assets/icons/godot/packedscene.svg) At the root of this folder, keep important scenes such as a global autoload scene and the scene the game boots up on.
+  * ![](assets/icons/godot/folder.svg) `scenes/` All the scene files. This doesn't just include levels, but also any prefabs, ui elements, and vfx scenes. Use subfolders for better organization.
+    * ![](assets/icons/godot/folder.svg) `levels/` Entire scenes meant for the game to be loaded into.
+    * ![](assets/icons/godot/folder.svg) `objects/` Prefabs, reusable in other scenes. Not limited to 3D objects - logical objects are also allowed.
+    * ![](assets/icons/godot/folder.svg) `ui/` Folder dedicated to UI elements and dialogs.
+    * ![](assets/icons/godot/packedscene.svg) At the root of this folder, keep important scenes such as a global autoload scene and the scene the game boots up on.
   <br>
-  * ![](/assets/icons/godot/folder.svg) `scripts/` All your scripts/code specific to your project
+  * ![](assets/icons/godot/folder.svg) `scripts/` All your scripts/code specific to your project
   <br>
 
 Organizing your project this way not only allows easier searching of things by their type, but also organizes files in a way that's easier for code to scan the project and make sense of each file. After all, resources in Godot can be a wide variety of types, but as they're all saved with the same extensions (`.tres`, `.res`, with very few exceptions), it's not easy to determine the resource type inside a file without loading it.
@@ -47,7 +47,7 @@ Each of these forms has different purpose and is used in different places.
 2. Loaded instances of a resource tend to have all the information you could possibly need from them, as they could be script instances and hold structured data of any type you need. However they cannot be safely serialized into save files or sent over the network -- they're impermanent and can only exist as meaningful information in memory.
 3. Identifier strings are good for serialization and communication over a network, but you need custom code to convert a string ID into any other usable form.
 
-![](/assets/tutorials/resource_representations.png)
+![](assets/tutorials/resource_representations.png)
 
 However, converting between all of these requires the use of different APIs, some of which are provided by Godot in different classes, and others you must make yourself. This is the main problem that Resource Libraries aim to solve.
 
@@ -56,16 +56,16 @@ At a high level, Resource Libraries are **typed collections of resource files**.
 
 This is done by adding a new, lightweight representation of a resource called "Descriptor", to and from which all representations can be converted. In practice, this is a C# struct containing only the string ID. The mappings between IDs and file paths are done through a Resource Library, which will scan for resources in your project in a way you can configure.
 
-![](/assets/tutorials/resource_descriptor_representations.png)
+![](assets/tutorials/resource_descriptor_representations.png)
 
 ### Scene Resources
 The problem with resource representations described above is compounded even more when using scenes, as it introduces yet another representation with even fewer links to other forms.
 
-![](/assets/tutorials/scene_representations.png)
+![](assets/tutorials/scene_representations.png)
 
 For some games, there are valid reasons to classify scene instances the same way we do resources. Fortunately, there is another type of Resource Library for this purpose, and it similarly introduces a new Descriptor representation, this time also instantiating the scene it represents.
 
-![](/assets/tutorials/scene_descriptor_representations.png)
+![](assets/tutorials/scene_descriptor_representations.png)
 
 ### How to create
 
