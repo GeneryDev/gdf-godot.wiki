@@ -1,3 +1,5 @@
+WIP
+
 # Style Guide
 
 ## Dos and Don'ts
@@ -10,3 +12,21 @@
 * **Avoid** making methods that instantiate `List<T>` or Godot `Array`s just to return them.
 
     Instead, **Do** add an "output list" parameter to the method, and expect the caller to provide their own list, only for your method to add items to it. This reduces unnecessary memory allocations and allows the caller to reuse the same list for multiple calls, either to chain lists together without the overhead of copying lists, or to reuse the same list across frames. Generally by convention we name methods like this "CollectX" instead of "GetX".
+
+* When executing a Godot Expression, **Don't** omit or pass null as the "inputs" Array parameter. Internally, if that method receives a null input array, it allocates a new empty Array. Especially if the code is called frequently, this results in unnecessary memory allocations.
+
+    Instead, **Do** allocate an empty Array in a static field or the like, and reuse it for your Execute calls without inputs.
+
+* In frequently called code, **Avoid** implicit conversions between `string` and `StringName`, or to `NodePath`. These conversions allocate memory. Be aware of the parameter types methods take, and what field/property types you're storing values in. Property/Method/Signal names, node names, group names and meta property names are usually `StringName`. File paths are usually `string`. The `Set` method takes a `StringName`, while `SetIndexed` takes a `NodePath`. Animation names are an odd one, as they were `string` up until Godot 4.6, when they switched to `StringName`.
+    ```CS
+    var lifetime = this.GetMeta("lifetime").AsSingle(); // implicit conversion happens on method call
+    ```
+
+    Instead, **Do** the conversion once, cache it, and use the converted value. Example:
+    ```CS
+    public static readonly StringName MetaNameLifetime = "lifetime"; // implicit conversion happens at class initialization
+
+    //...
+
+    var lifetime = this.GetMeta(MetaNameLifetime).AsSingle();
+    ```
