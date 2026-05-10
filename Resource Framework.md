@@ -1,9 +1,7 @@
-# Resource Framework
-
 GDF-Godot provides utilities to more efficiently use and organize resources in your project.
 
 
-## Recommended project structure
+# Recommended project structure
 Before introducing the resource-related systems in this framework, you should be familiar with the project structure that the GDF-Godot framework as a whole recommends and is designed for:
 
 * ![](assets/icons/godot/folder.svg) `res://`
@@ -30,9 +28,9 @@ With a project following this structure, the Resource Framework in GDF-Godot pro
 
 
 
-## Resource Libraries
+# Resource Libraries
 
-### The Problem: Resource representation
+## The Problem: Resource representation
 Resources in Godot can exist or be represented in multiple ways:
 1. A **file path** (`res://` or `uid://`)
 2. A loaded **instance of the resource**.
@@ -48,14 +46,14 @@ Each of these forms has different purpose and is used in different places.
 
 However, converting between all of these requires the use of different APIs, some of which are provided by Godot in different classes, and others you must make yourself. This is the main problem that Resource Libraries aim to solve.
 
-### Solution: Resource Libraries
+## Solution: Resource Libraries
 At a high level, Resource Libraries are **typed collections of resource files**. Each resource has a file path, a string ID, and possibly an instance. Resource Library APIs can convert from any form to any other form, including validation to ensure incorrect inputs are properly logged and handled.
 
 This is done by adding a new, lightweight representation of a resource called "Descriptor", to and from which all representations can be converted. In practice, this is a C# struct containing only the string ID. The mappings between IDs and file paths are done through a Resource Library, which will scan for resources in your project in a way you can configure.
 
 ![](assets/tutorials/resource_descriptor_representations.png)
 
-### Scene Resources
+## Scene Resources
 The problem with resource representations described above is compounded even more when using scenes, as it introduces yet another representation with even fewer links to other forms.
 
 ![](assets/tutorials/scene_representations.png)
@@ -64,7 +62,7 @@ For some games, there are valid reasons to classify scene instances the same way
 
 ![](assets/tutorials/scene_descriptor_representations.png)
 
-### How to create
+## How to create
 
 To create a resource library, first take note of the C# type you want it to collect. It can be a subclass of Resource, or Node if you're making a SceneResourceLibrary. If you're going the SceneResourceLibrary route, you can even use an interface if you wish.
 
@@ -105,7 +103,7 @@ public partial class Gradients : ResourceLibrary<Gradient, Gradient>
 
 Once the resource library is defined in code, you'll need to add it to an autoloaded scene. Create a new node, attach the new library script, and give it a descriptive name. I suggest having a dedicated "Resource Libraries" node, containing all your resource libraries as children.
 
-### How to use
+## How to use
 
 The ResourceLibrary classes all have a selection of static methods you can use to obtain descriptors. These are:
 * `bool IsIdValid(StringName id)`: Returns whether the given ID corresponds to a resource in the library.
@@ -137,11 +135,11 @@ Descriptors themselves have a variety of properties and methods to convert to ot
 * `T Reference {get;}`: Returns an object of instance T from the resource, in different ways. If the resource itself implements T, it is returned. Otherwise, if it is a packed scene, uses its SceneSummary to reconstruct the root node and return it, assuming it extends T. (See Scene Summaries)
 
 
-## Scene Summaries
+# Scene Summaries
 
 I'll be blunt, this one is kind of cursed. I'm not going to try to convince you to use this weird design pattern, but I'll establish the use case, the problems it encounters and how Scene Summaries fixes them.
 
-### The Problem: Scenes weren't meant to be used as resources, but...
+## The Problem: Scenes weren't meant to be used as resources, but...
 
 Godot's design makes a clear distinction between resources and scenes: **Resources provide data**, **Scenes provide functionality**. This much is clear.
 
@@ -163,7 +161,7 @@ This means, in short, that every single thing that's **not** the scene's root no
 
 Obviously if you keep the scenes simple and without any large textures as part of the child nodes, the extra cost is negligible. But such a limitation is far from ideal.
 
-### The Solution: Scene Summaries
+## The Solution: Scene Summaries
 GDF-Godot provides a system called Scene Summaries. Scene Summaries are an automated way to save certain scene data in an external resource, in a way that makes it possible to reconstruct only the most important parts, without needing to load the entire original scene and its dependencies.
 
 The main class of interest here is the `SummarizableScene` abstract class. This class extends Node, and when used as the root of a scene, will save a `SceneSummary` resource alongside the scene file. The file path of the summary is the same as the scene, but with `.summary.tres` appended at the end (the `.tscn` extension remains before the appended section).
@@ -192,7 +190,7 @@ Something important to note for subclasses of SummarizableScene (or any script f
 Another important thing to note about `[IncludeInSummary]`: by default, fields/properties saved to the summary file are **saved only in the summary, not in the scene**. When the scene is instantiated, saved properties will be copied from the summary to the scene, making the summary file the source of truth regarding these properties. This is a deliberate decision to avoid duplicate and redundant data that can become out of sync if you edit either the scene or summary through external means such as text editors or version control.
 If you must have a property remain saved in the scene, you can change the DisableStorage property in the IncludeInSummary attribute to false.
 
-### Getting Summaries
+## Getting Summaries
 You can retrieve a scene's summary via the `SceneSummary.From(string scenePath)` method. Given a scene file path, it will load and return the SceneSummary resource. This resource isn't too particularly useful at the moment, but it does have a `ConstructRootInstance()` method which you can use to reconstruct the root node from the saved information. This will create a node with the original script, name and included properties as the original scene, all without having to load or instantiate the full scene.
 
 Resource libraries have direct integration with scene summaries as well: SceneResourceLibrary descriptors have a `Summary` property that can retrieve the summary resource (cached). They also have a `Reference` property, which refers to the root instance as reconstructed by `ConstructRootInstance()` (cached too). HybridResourceLibrary descriptors too, use the constructed root instance in the `Reference` property for scenes.
