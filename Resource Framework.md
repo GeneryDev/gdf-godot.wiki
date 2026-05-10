@@ -70,6 +70,7 @@ Then, create a new class extending one of the following:
 * `ResourceLibrary<TRes, TSub>` for resources. Set both TRes and TSub generic arguments to the resource type you selected.
 * `SceneResourceLibrary<T>` for nodes. Set the T generic argument to the subclass of node you selected, or an interface you expect nodes in this library to implement.
 * `HybridResourceLibrary<T>` for interfaces that can apply to either resources or nodes. Set the T generic argument to the interface you expect this library to contain.
+* `JsonResourceLibrary<T>` for resources that implement the IJsonResource and IJsonSerializable interface, designed for resources defined through JSON. Set the T generic argument to the resource type you expect this library to contain.
 
 For the name of the new library class, I recommend be the plural form of the class name you selected. For example: Gradient -> Gradients, ItemType -> ItemTypes, etc.
 The idea is to select a name that's easy to type, because you'll need to access static methods inside the class  each time you need to convert from one form to another.
