@@ -11,7 +11,8 @@ WIP
 
 * **Avoid** making methods that instantiate `List<T>` or Godot `Array`s just to return them.
     ```CS
-    public List<int> GetRange(int from, int to) {
+    public List<int> GetRange(int from, int to)
+    {
         var list = new List<int>();
         for (var i = from; i <= to; i++)
         {
@@ -23,13 +24,12 @@ WIP
 
     Instead, **Do** add an "output list" parameter to the method, and expect the caller to provide their own list, only for your method to add items to it. This reduces unnecessary memory allocations and allows the caller to reuse the same list for multiple calls, either to chain lists together without the overhead of copying lists, or to reuse the same list across frames. Generally by convention we name methods like this "CollectX" instead of "GetX".
     ```CS
-    public List<int> CollectRange(int from, int to, List<int> output) {
-        output ??= new();
+    public void CollectRange(int from, int to, List<int> output)
+    {
         for (var i = from; i <= to; i++)
         {
             output.Add(i);
         }
-        return output;
     }
     ```
 
