@@ -168,18 +168,18 @@ The main class of interest here is the `SummarizableScene` abstract class. This 
 
 To create a summarizable scene node, create a class extending `SummarizableScene`. This class must be a tool script to work, so add the `[Tool]` attribute to the class.
 
-By default, the summary will have nothing of interest, but that is because it needs to be told what properties from the root node to include in the summary. This is done via the `[IncludeInSummary]` attribute on fields/properties. 
+By default, the summary will have nothing of interest, but that is because it needs to be told what properties from the root node to include in the summary. This is done via the `[StoreInSummary]` attribute on fields/properties. 
 
 Example class:
 ```CS
 [Tool]
 public partial class TestSummarizable : SummarizableScene
 {
-    [IncludeInSummary] [Export] public string Description;
-    [IncludeInSummary] [Export] public string[] Tags;
+    [StoreInSummary] [Export] public string Description;
+    [StoreInSummary] [Export] public string[] Tags;
 
-    [IncludeInSummary] [Export] public int Number;
-    [IncludeInSummary] [Export] public Texture2D Icon;
+    [StoreInSummary] [Export] public int Number;
+    [StoreInSummary] [Export] public Texture2D Icon;
 
     [Export] public AnimationPlayer AnimPlayer;
 }
@@ -187,8 +187,8 @@ public partial class TestSummarizable : SummarizableScene
 
 Something important to note for subclasses of SummarizableScene (or any script for that matter) is to ensure you do _not_ break callback methods to superclasses (for example, `_EnterTree`, `_ValidateProperty`, `_Notification`). If your subclass overrides these methods, they should always call the method on the base class (`base._EnterTree()`, etc.)
 
-Another important thing to note about `[IncludeInSummary]`: by default, fields/properties saved to the summary file are **saved only in the summary, not in the scene**. When the scene is instantiated, saved properties will be copied from the summary to the scene, making the summary file the source of truth regarding these properties. This is a deliberate decision to avoid duplicate and redundant data that can become out of sync if you edit either the scene or summary through external means such as text editors or version control.
-If you must have a property remain saved in the scene, you can change the DisableStorage property in the IncludeInSummary attribute to false.
+Another important thing to note about `[StoreInSummary]`: by default, fields/properties saved to the summary file are **saved only in the summary, not in the scene**. When the scene is instantiated, saved properties will be copied from the summary to the scene, making the summary file the source of truth regarding these properties. This is a deliberate decision to avoid duplicate and redundant data that can become out of sync if you edit either the scene or summary through external means such as text editors or version control.
+If you must have a property remain saved in the scene, you can change the `AlsoStoreInScene` property in the StoreInSummary attribute to true.
 
 ## Getting Summaries
 You can retrieve a scene's summary via the `SceneSummary.From(string scenePath)` method. Given a scene file path, it will load and return the SceneSummary resource. This resource isn't too particularly useful at the moment, but it does have a `ConstructRootInstance()` method which you can use to reconstruct the root node from the saved information. This will create a node with the original script, name and included properties as the original scene, all without having to load or instantiate the full scene.
