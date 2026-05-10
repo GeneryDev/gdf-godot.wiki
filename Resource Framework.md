@@ -16,15 +16,12 @@ Before introducing the resource-related systems in this framework, you should be
     * ![](assets/icons/godot/folderbrowse.svg) `items/` (example, all your custom Item resources for your game)
     * ![](assets/icons/godot/folderbrowse.svg) `achievements/` (example, all your custom Achievement resources for your game)
     * ![](assets/icons/godot/folderbrowse.svg) etc...
-  <br>
   * ![](assets/icons/godot/folder.svg) `scenes/` All the scene files. This doesn't just include levels, but also any prefabs, ui elements, and vfx scenes. Use subfolders for better organization.
     * ![](assets/icons/godot/folder.svg) `levels/` Entire scenes meant for the game to be loaded into.
     * ![](assets/icons/godot/folder.svg) `objects/` Prefabs, reusable in other scenes. Not limited to 3D objects - logical objects are also allowed.
     * ![](assets/icons/godot/folder.svg) `ui/` Folder dedicated to UI elements and dialogs.
     * ![](assets/icons/godot/packedscene.svg) At the root of this folder, keep important scenes such as a global autoload scene and the scene the game boots up on.
-  <br>
   * ![](assets/icons/godot/folder.svg) `scripts/` All your scripts/code specific to your project
-  <br>
 
 Organizing your project this way not only allows easier searching of things by their type, but also organizes files in a way that's easier for code to scan the project and make sense of each file. After all, resources in Godot can be a wide variety of types, but as they're all saved with the same extensions (`.tres`, `.res`, with very few exceptions), it's not easy to determine the resource type inside a file without loading it.
 
