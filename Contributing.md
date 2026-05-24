@@ -112,3 +112,7 @@ WIP
     A few acceptable exceptions are:
     * If the subclass directly extends one of Godot's types. Godot base types have no code in these virtual methods. Though, do be mindful if you ever change your subclass to extend from another, non-Godot class.
     * If your subclass is intended to completely override behavior that the superclass provides. Though, consider whether a subclass really is appropriate in this case.
+
+* **Avoid** storing Node or scene-specific data in Resources. Resources in Godot are designed to be unaware of the scene they live in, to enable the resource to be reused for different instances of the same scene.
+
+    Instead, do use `NodePath` properties if you must reference a node. If you need to cache certain scene-related information, consider doing so in the Node using the resources rather than the resource itself.
