@@ -19,8 +19,8 @@ Below is a list of major features in gdf-godot. Note that not all need to be use
 
     d. Finished signal
 
-3. Composition: Still figuring this one out. But generally GetChildOfType<T>() or GetComponent<T>() are easier-to-use alternatives to "Unique Name in Owner".
-4. [Data Framework](Data-Framework): Exposes data structures for use anywhere in the scene tree. Strongly recommended for any game UI.
+3. Composition: Still figuring this one out. But generally GetChildOfType&lt;T&gt;() or GetComponent&lt;T&gt;() are easier-to-use alternatives to "Unique Name in Owner".
+4. [Data Framework](/Data-Framework): Exposes data structures for use anywhere in the scene tree. Strongly recommended for any game UI.
 5. DebugCommandSystem: Provides the ability to define debug commands to use during development, a console to input commands in-game, and a macro system to bind commands to key combinations.
 6. GdfInputSystem: Provides an alternative way to set up inputs for your project, organized by the in-game context in which they are used. Admittedly, setup is a bit tedious at the moment, but it's recommended if you want any of these features.
 
@@ -38,11 +38,11 @@ Below is a list of major features in gdf-godot. Note that not all need to be use
 8. SignalStation: Provides a way to connect signals across scenes without the need to create a dedicated script on the scene's root node with signals/methods to communicate up and down. Use as needed.
 9. ValueSource: Family of resources used to dynamically compute a value. Use as needed.
 10. MethodCaller: Node designed to provide a user-friendly interface to connect a method call in the editor. Includes extra features, such as dynamically computed method arguments, and the ability to replicate calls through RPCs. Use as needed.
-11. [Room](Networking-(P2P)-Framework#room): Provides a programming interface for multiplayer support (online or local). Use if the game uses multiplayer in any capacity.
-12. [GdfRpcSystem](Networking-(P2P)-Framework#gdfrpc): Provides an alternative way of sending RPCs. Recommended if the game uses online multiplayer.
+11. Room: Provides a programming interface for multiplayer support (online or local). Use if the game uses multiplayer in any capacity.
+12. GdfRpcSystem: Provides an alternative way of sending RPCs. Recommended if the game uses online multiplayer.
 13. PhysicsQuerySystem: Provides a faster and more memory-efficient way of performing physics queries (faster than DirectSpaceState3D access) (WIP, currently only 3D raycasts)
 14. PropertyStack: Provides a light way of creating properties that can be modified by multiple sources simultaneously, in a way that's non-destructive. Recommended to always have a GlobalPropertyStack in an autoload. Use local property stacks as needed.
-15. [Resource Framework](Resource-Framework): When set up for custom resources, provides a unified API to access resources of a particular type by string ID, and allows converting resources from any representation (string/path/resource/instance) to any other. Strongly recommended if you ever come across the need to write resource file paths to a file, or to transfer paths over the network.
+15. ResourceLibrary: When set up for custom resources, provides a unified API to access resources of a particular type by string ID, and allows converting resources from any representation (string/path/resource/instance) to any other. Strongly recommended if you ever come across the need to write resource file paths to a file, or to transfer paths over the network.
 16. IJsonSerializable: Easy, customizable and strongly-typed JSON serialization. Use as needed.
 17. Animation tools:
 
@@ -52,7 +52,7 @@ Below is a list of major features in gdf-godot. Note that not all need to be use
 
 18. ControlConstraint: A node that allows you to configure another control to constrain its position in some way -- for example, clamping to the bounds of the screen, or moving to avoid overlapping other controls.
 
-19. [FormattedLabel](Data-Framework#formattedlabel): An extension of RichTextLabel that has built-in data binding behavior, and post-processing functions such as automatic font size. Strongly recommended to use for all labels.
+19. FormattedLabel: An extension of RichTextLabel that has built-in data binding behavior, and post-processing functions such as automatic font size. Strongly recommended to use for all labels.
 
 20. Screen: Provides a standardized way of creating and layering user interfaces. Strongly preferred over layering different screens with ZIndex or CanvasLayers, as it also adjusts input priorities so the front-most screen grabs user input. Requires a GlobalPropertyStack.
 
@@ -68,4 +68,4 @@ Note that this also applies to `SceneTree.ChangeSceneToPacked()`, which uses the
 
 25. `IsNullOrEmpty()` extension method on `StringName`. Recommended if you're not 100% certain if a StringName is going to be non-null.
 
-26. `SingletonNode<T>` class: Useful if you want an easy-to-access static reference to an autoloaded node.
+26. `SingletonNode&lt;T&gt;` class: Useful if you want an easy-to-access static reference to an autoloaded node.
