@@ -19,7 +19,7 @@ Below is a list of major features in gdf-godot. Note that not all need to be use
 
     d. Finished signal
 
-3. Composition: Still figuring this one out. But generally GetChildOfType&lt;T&gt;() or GetComponent&lt;T&gt;() are easier-to-use alternatives to "Unique Name in Owner".
+3. Composition: Still figuring this one out. But generally `GetChildOfType<T>()` or `GetComponent<T>()` are easier-to-use alternatives to "Unique Name in Owner".
 4. [Data Framework](/Data-Framework): Exposes data structures for use anywhere in the scene tree. Strongly recommended for any game UI.
 5. DebugCommandSystem: Provides the ability to define debug commands to use during development, a console to input commands in-game, and a macro system to bind commands to key combinations.
 6. GdfInputSystem: Provides an alternative way to set up inputs for your project, organized by the in-game context in which they are used. Admittedly, setup is a bit tedious at the moment, but it's recommended if you want any of these features.
@@ -68,4 +68,4 @@ Note that this also applies to `SceneTree.ChangeSceneToPacked()`, which uses the
 
 25. `IsNullOrEmpty()` extension method on `StringName`. Recommended if you're not 100% certain if a StringName is going to be non-null.
 
-26. `SingletonNode&lt;T&gt;` class: Useful if you want an easy-to-access static reference to an autoloaded node.
+26. `SingletonNode<T>` class: Useful if you want an easy-to-access static reference to an autoloaded node.
