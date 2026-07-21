@@ -43,7 +43,7 @@ Below is a list of major features in gdf-godot. Note that not all need to be use
 13. PhysicsQuerySystem: Provides a faster and more memory-efficient way of performing physics queries (faster than DirectSpaceState3D access) (WIP, currently only 3D raycasts)
 14. PropertyStack: Provides a light way of creating properties that can be modified by multiple sources simultaneously, in a way that's non-destructive. Recommended to always have a GlobalPropertyStack in an autoload. Use local property stacks as needed.
 15. [Resource Framework](Resource-Framework): When set up for custom resources, provides a unified API to access resources of a particular type by string ID, and allows converting resources from any representation (string/path/resource/instance) to any other. Strongly recommended if you ever come across the need to write resource file paths to a file, or to transfer paths over the network.
-16. IJSsonSerializable: Easy, customizable and strongly-typed JSON serialization. Use as needed.
+16. IJsonSerializable: Easy, customizable and strongly-typed JSON serialization. Use as needed.
 17. Animation tools:
 
     a. AnimationImporter: Adds a layer of separation between the animations imported from .gltf files and the animations used in-game, to prevent accidental data loss when assets change. Strongly recommended for any project using animations from gltf files, and doubly so if working in a team.
