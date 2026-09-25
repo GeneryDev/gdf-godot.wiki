@@ -182,10 +182,10 @@ Injection is the primary mechanism by which data contexts are passed around from
 
 
 
-# Parameterized Data Contexts
-Parameterized Data Contexts are Data Contexts that don't need more than a couple of primitive Variant values (such as numbers, strings and Godot value types) to have full access to all the data they intend to expose, usually sourced from global (static) data structures for your game. Some examples are:
+# Static Data Contexts
+Static Data Contexts are Data Contexts that don't need more than a couple of primitive Variant values (such as numbers, strings and Godot value types) to have full access to all the data they intend to expose, usually sourced from global (static) data structures for your game. Some examples are:
 1. A Player Context that only needs a PlayerId int to access all their relevant player data in your game.
 2. An Item Type Definition Context that only needs an ItemId string to access all relevant data such as name and description.
 3. A Game State Context that sources all its data from singletons or static fields.
 
-In other words, parameterized data contexts are contexts that have minimal internal data to represent what they are, and can be constructed easily, provided you know the context type and have the relevant parameters to build it.
+In other words, static data contexts are contexts that have minimal internal data to represent what they are, and can be constructed easily, provided you know the context type and have the relevant parameters to build it.
